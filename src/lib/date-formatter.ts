@@ -1,6 +1,6 @@
 import { DateFormatter } from '@internationalized/date';
 
-const LOCALE = 'pl-PL';
+const LOCALE = 'en-GB';
 
 export const formatDate = (date: Date) =>
 	new DateFormatter(LOCALE, {
