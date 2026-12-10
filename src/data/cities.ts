@@ -12,4 +12,4 @@ export const cities = [
 	'Wrocław',
 	'Szczecin',
 	'Toruń',
-];
+] as const;

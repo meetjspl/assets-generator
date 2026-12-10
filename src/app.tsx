@@ -2,6 +2,7 @@ import { Tab, Tabs } from '@heroui/react';
 
 import { DuoSpeakersForm } from '@/components/duo-speakers-form';
 import { EventForm } from '@/components/event-form';
+import { HelperForm } from '@/components/helper-form';
 import { MainLayout } from '@/components/main-layout';
 import { SpeakerForm } from '@/components/speaker-form';
 import { SpeakersForm } from '@/components/speakers-form';
@@ -20,6 +21,9 @@ export const App = () => (
 			</Tab>
 			<Tab key="speakers" title="All speakers">
 				<SpeakersForm />
+			</Tab>
+			<Tab key="helper" title="Helper">
+				<HelperForm />
 			</Tab>
 		</Tabs>
 	</MainLayout>

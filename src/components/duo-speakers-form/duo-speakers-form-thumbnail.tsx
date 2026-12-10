@@ -1,13 +1,14 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 
+import { CityLogo } from '@/components/city-logo';
 import { EventFormThumbnailDetails } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-details';
-import { EventFormThumbnailMeetjsLogo } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-meetjs-logo';
 import { SpeakerPhoto } from '@/components/speaker-photo';
 import { formatDate } from '@/lib/date-formatter';
 import { getInitials } from '@/lib/get-initials';
+import { useFittingTextSize } from '@/lib/use-fitting-text-size';
 import { useObjectUrl } from '@/lib/use-object-url';
 
-import type { Ref, RefObject } from 'react';
+import type { Ref } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
 
 import type {
@@ -16,30 +17,6 @@ import type {
 } from './duo-speakers-form-schema';
 
 const NAME_SIZES = ['text-3xl', 'text-2xl', 'text-xl'] as const;
-
-/**
- * Picks the largest name size at which the text column does not overflow,
- * so the date line always stays inside the graphic. Re-measured whenever the text changes.
- */
-const useFittingNameSize = (
-	columnRef: RefObject<HTMLDivElement | null>,
-	text: string,
-) => {
-	const [fit, setFit] = useState({ text, index: 0 });
-	const index = fit.text === text ? fit.index : 0;
-
-	useLayoutEffect(() => {
-		const column = columnRef.current;
-		if (!column) return;
-
-		const overflows = column.scrollHeight > column.clientHeight;
-		const next = overflows ? Math.min(index + 1, NAME_SIZES.length - 1) : index;
-
-		if (fit.text !== text || next !== index) setFit({ text, index: next });
-	}, [columnRef, index, fit.text, text]);
-
-	return NAME_SIZES[index];
-};
 
 interface DuoSpeakerPanelProps {
 	readonly speaker?: Partial<DuoSpeakerValues>;
@@ -74,8 +51,9 @@ export const DuoSpeakersFormThumbnail = ({
 	const values = form.watch();
 	const [first, second] = values.speakers ?? [];
 	const columnRef = useRef<HTMLDivElement>(null);
-	const nameSize = useFittingNameSize(
+	const nameSize = useFittingTextSize(
 		columnRef,
+		NAME_SIZES,
 		JSON.stringify([
 			first?.firstName,
 			first?.lastName,
@@ -85,12 +63,8 @@ export const DuoSpeakersFormThumbnail = ({
 			values.talkSubtitle,
 		]),
 	);
-	const details = [
-		values.date && formatDate(values.date),
-		values.city && `meet.js ${values.city}`,
-	]
-		.filter(Boolean)
-		.join(' // ');
+	// The city is already shown under the logo, so only the date goes here.
+	const details = values.date ? formatDate(values.date) : '';
 
 	return (
 		<div className="border-primary overflow-auto rounded-lg border-4">
@@ -102,10 +76,7 @@ export const DuoSpeakersFormThumbnail = ({
 					ref={columnRef}
 					className="relative flex flex-col overflow-hidden pt-16 pr-10 pl-25"
 				>
-					{/* The wrapper keeps the flex column from squeezing the logo when the text is long. */}
-					<div className="shrink-0">
-						<EventFormThumbnailMeetjsLogo />
-					</div>
+					<CityLogo city={values.city} />
 					<p className="mt-8 text-lg font-bold tracking-widest text-blue uppercase">
 						Duo talk
 					</p>
