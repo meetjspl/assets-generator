@@ -111,7 +111,7 @@ export const EventFormControls = ({
 							accept="image/*"
 							multiple
 							label="Supporters' logos"
-							isRequired
+							isRequired={withSupporters}
 							onChange={({ target: { files } }) =>
 								files && onChange([...files])
 							}
@@ -123,7 +123,7 @@ export const EventFormControls = ({
 					name="supporter"
 					render={({ field: { value, onChange, ...field } }) => (
 						<RadioGroup
-							isRequired
+							isRequired={withSupporters}
 							label="Select supporter type"
 							orientation="horizontal"
 							value={value === null ? '' : value}

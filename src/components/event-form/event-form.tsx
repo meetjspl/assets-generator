@@ -9,6 +9,7 @@ export const EventForm = () => {
 
 	return (
 		<form
+			noValidate
 			onSubmit={handleThumbnailExport}
 			className="flex flex-col gap-y-4 md:flex-row md:gap-x-6"
 		>

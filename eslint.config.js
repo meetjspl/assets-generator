@@ -30,6 +30,11 @@ export default defineConfig([
 				tsconfigRootDir: import.meta.dirname,
 			},
 		},
+		settings: {
+			react: {
+				version: 'detect',
+			},
+		},
 		rules: {
 			'@typescript-eslint/consistent-type-imports': 'error',
 			'@typescript-eslint/no-misused-promises': [
