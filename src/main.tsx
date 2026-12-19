@@ -10,7 +10,7 @@ const root = createRoot(document.getElementById('root') as HTMLElement);
 
 root.render(
 	<StrictMode>
-		<HeroUIProvider>
+		<HeroUIProvider locale="en-GB">
 			<App />
 		</HeroUIProvider>
 	</StrictMode>,
