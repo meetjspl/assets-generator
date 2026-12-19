@@ -1,6 +1,6 @@
+import { CityLogo } from '@/components/city-logo';
 import { EventFormThumbnailDetails } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-details.tsx';
 import { EventFormThumbnailLeftSectionDecorations } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-left-section-decorations.tsx';
-import { EventFormThumbnailMeetjsLogo } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-meetjs-logo.tsx';
 import { EventFormThumbnailRightSectionDecorations } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-right-section-decorations.tsx';
 import { EventFormThumbnailSupporters } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-supporters.tsx';
 import { EventFormThumbnailTitle } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-title.tsx';
@@ -41,7 +41,7 @@ export const EventFormThumbnail = ({ form, ref }: EventFormThumbnailProps) => {
 				className="grid aspect-video w-240 grid-cols-4 bg-white"
 			>
 				<div className="relative col-span-3 bg-purple pt-30 pr-5 pl-25">
-					<EventFormThumbnailMeetjsLogo />
+					<CityLogo city={values.city} />
 					<EventFormThumbnailTitle title={values.title} />
 					<EventFormThumbnailDetails details={details} />
 					<EventFormThumbnailLeftSectionDecorations />

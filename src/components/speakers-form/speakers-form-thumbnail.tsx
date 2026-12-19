@@ -1,4 +1,4 @@
-import { EventFormThumbnailMeetjsLogo } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-meetjs-logo';
+import { CityLogo } from '@/components/city-logo';
 import { SpeakerPhoto } from '@/components/speaker-photo';
 import { formatDate } from '@/lib/date-formatter';
 import { getInitials } from '@/lib/get-initials';
@@ -92,12 +92,7 @@ export const SpeakersFormThumbnail = ({
 	const values = form.watch();
 	const speakers = values.speakers ?? [];
 	const { columns, size } = getLayout(speakers.length);
-	const details = [
-		values.date && formatDate(values.date),
-		values.city && `meet.js ${values.city}`,
-	]
-		.filter(Boolean)
-		.join(' // ');
+	const details = values.date && formatDate(values.date);
 
 	return (
 		<div className="border-primary overflow-auto rounded-lg border-4">
@@ -106,12 +101,14 @@ export const SpeakersFormThumbnail = ({
 				className="relative flex aspect-video w-240 flex-col overflow-hidden bg-purple px-25 pt-12 pb-10"
 			>
 				<header className="flex items-end justify-between">
-					<EventFormThumbnailMeetjsLogo />
+					<CityLogo city={values.city} />
 					<div className="text-right">
-						<p className="text-lg font-bold tracking-widest text-blue uppercase">
+						<p className="text-3xl font-bold tracking-[0.3em] text-blue uppercase">
 							Speakers
 						</p>
-						<p className="mt-1 text-xl font-bold text-green">{details}</p>
+						<p className="mt-2 text-4xl leading-none font-bold text-green">
+							{details}
+						</p>
 					</div>
 				</header>
 				<ul

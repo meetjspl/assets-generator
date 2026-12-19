@@ -1,5 +1,5 @@
+import { CityLogo } from '@/components/city-logo';
 import { EventFormThumbnailDetails } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-details';
-import { EventFormThumbnailMeetjsLogo } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-meetjs-logo';
 import { SpeakerPhoto } from '@/components/speaker-photo';
 import { formatDate } from '@/lib/date-formatter';
 import { getInitials } from '@/lib/get-initials';
@@ -35,7 +35,7 @@ export const SpeakerFormThumbnail = ({
 				className="grid aspect-video w-240 grid-cols-3 bg-purple"
 			>
 				<div className="relative col-span-2 flex flex-col overflow-hidden pt-16 pr-10 pl-25">
-					<EventFormThumbnailMeetjsLogo />
+					<CityLogo city={values.city} />
 					<p className="mt-8 text-lg font-bold tracking-widest text-blue uppercase">
 						Speaker
 					</p>

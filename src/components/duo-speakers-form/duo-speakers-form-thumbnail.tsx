@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
+import { CityLogo } from '@/components/city-logo';
 import { EventFormThumbnailDetails } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-details';
-import { EventFormThumbnailMeetjsLogo } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-meetjs-logo';
 import { SpeakerPhoto } from '@/components/speaker-photo';
 import { formatDate } from '@/lib/date-formatter';
 import { getInitials } from '@/lib/get-initials';
@@ -102,10 +102,7 @@ export const DuoSpeakersFormThumbnail = ({
 					ref={columnRef}
 					className="relative flex flex-col overflow-hidden pt-16 pr-10 pl-25"
 				>
-					{/* The wrapper keeps the flex column from squeezing the logo when the text is long. */}
-					<div className="shrink-0">
-						<EventFormThumbnailMeetjsLogo />
-					</div>
+					<CityLogo city={values.city} />
 					<p className="mt-8 text-lg font-bold tracking-widest text-blue uppercase">
 						Duo talk
 					</p>
