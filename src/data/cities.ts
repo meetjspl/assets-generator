@@ -12,4 +12,5 @@ export const cities = [
 	'Wrocław',
 	'Szczecin',
 	'Toruń',
+	'Opole',
 ] as const;

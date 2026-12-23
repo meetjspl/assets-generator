@@ -1,3 +1,4 @@
+import opoleBolko from '@/assets/heroes/opole-bolko.png';
 import wroclawDwarf from '@/assets/heroes/wroclaw-dwarf.png';
 
 import type { cities } from './cities';
@@ -11,6 +12,7 @@ export interface CityHero {
 
 export const cityHeroes: Partial<Record<City, CityHero>> = {
 	Wrocław: { src: wroclawDwarf, alt: 'Wrocław dwarf' },
+	Opole: { src: opoleBolko, alt: 'Opole bolko' },
 };
 
 export const getCityHero = (city?: string) =>
