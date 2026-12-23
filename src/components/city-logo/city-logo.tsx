@@ -3,13 +3,21 @@ import { getCityHero } from '@/data/city-heroes';
 
 interface CityLogoProps {
 	readonly city?: string;
+	readonly showHero?: boolean;
+	readonly className?: string;
+	readonly heroClassName?: string;
 }
 
-export const CityLogo = ({ city }: CityLogoProps) => {
-	const hero = getCityHero(city);
+export const CityLogo = ({
+	city,
+	showHero = true,
+	className = '',
+	heroClassName = '',
+}: CityLogoProps) => {
+	const hero = showHero ? getCityHero(city) : undefined;
 
 	return (
-		<div className="flex shrink-0 items-end gap-4">
+		<div className={`flex shrink-0 items-end gap-4 ${className}`}>
 			<div className="flex flex-col">
 				<EventFormThumbnailMeetjsLogo />
 				{city && (
@@ -19,7 +27,11 @@ export const CityLogo = ({ city }: CityLogoProps) => {
 				)}
 			</div>
 			{hero && (
-				<img src={hero.src} alt={hero.alt} className="h-[127px] w-auto" />
+				<img
+					src={hero.src}
+					alt={hero.alt}
+					className={`h-[127px] w-auto ${heroClassName}`}
+				/>
 			)}
 		</div>
 	);

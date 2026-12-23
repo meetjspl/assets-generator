@@ -1,45 +1,20 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 
 import { CityLogo } from '@/components/city-logo';
 import { EventFormThumbnailDetails } from '@/components/event-form/event-form-thumbnail/event-form-thumbnail-details';
 import { SpeakerPhoto } from '@/components/speaker-photo';
 import { formatDate } from '@/lib/date-formatter';
 import { getInitials } from '@/lib/get-initials';
+import { useFittingNameSize } from '@/lib/use-fitting-name-size';
 import { useObjectUrl } from '@/lib/use-object-url';
 
-import type { Ref, RefObject } from 'react';
+import type { Ref } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
 
 import type {
 	DuoSpeakerValues,
 	DuoSpeakersFormValues,
 } from './duo-speakers-form-schema';
-
-const NAME_SIZES = ['text-3xl', 'text-2xl', 'text-xl'] as const;
-
-/**
- * Picks the largest name size at which the text column does not overflow,
- * so the date line always stays inside the graphic. Re-measured whenever the text changes.
- */
-const useFittingNameSize = (
-	columnRef: RefObject<HTMLDivElement | null>,
-	text: string,
-) => {
-	const [fit, setFit] = useState({ text, index: 0 });
-	const index = fit.text === text ? fit.index : 0;
-
-	useLayoutEffect(() => {
-		const column = columnRef.current;
-		if (!column) return;
-
-		const overflows = column.scrollHeight > column.clientHeight;
-		const next = overflows ? Math.min(index + 1, NAME_SIZES.length - 1) : index;
-
-		if (fit.text !== text || next !== index) setFit({ text, index: next });
-	}, [columnRef, index, fit.text, text]);
-
-	return NAME_SIZES[index];
-};
 
 interface DuoSpeakerPanelProps {
 	readonly speaker?: Partial<DuoSpeakerValues>;
